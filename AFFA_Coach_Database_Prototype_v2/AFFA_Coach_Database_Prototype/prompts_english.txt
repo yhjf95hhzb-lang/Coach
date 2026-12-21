@@ -1,0 +1,35 @@
+ENGLISH BUILD PROMPTS — AFFA COACH DATABASE
+
+PROMPT 1 — PRODUCT SCOPE
+Build a clean, production-oriented coach registry for a football association (AFFA). The primary purpose is to consolidate coach records from paper documents, Google Forms, Google Sheets, and Excel into one authoritative database. Do not build an analytics dashboard, charts, KPI cards, or unrelated modules. Keep the interface simple and task-focused.
+
+PROMPT 2 — COACH RECORDS
+Create a searchable coach registry with one unique AFFA ID per coach. A coach profile should include first name, last name, father's name, date of birth, FIN/identity reference, phone, email, region, club/organization, documents, and license details. Support create, view, edit, soft-delete, restore, and record history. Prevent duplicate records using configurable matching rules, with manual review for uncertain matches.
+
+PROMPT 3 — LICENSE MANAGEMENT
+Implement coach license management. A license expires three calendar years after its issue date. Show active, expiring-within-30-days, and expired statuses. Support renewal and category upgrade in a single guided workflow. Preserve every previous license as immutable history. Record the actual new issue date and calculate the new expiry date from that date. Do not silently overwrite historical license data.
+
+PROMPT 4 — DATA INGESTION
+Create a data-import workspace for scanned paper documents, images, PDFs, Excel/CSV files, Google Forms responses, and Google Sheets. All incoming records must enter a staging/review queue before being committed to the master database. Map source columns to coach fields, validate required values, detect duplicates, show import errors, and keep an import audit log.
+
+PROMPT 5 — OCR AND AI
+Add OCR and AI-assisted document extraction for coach forms and license documents. Extract only fields supported by the source document, show confidence and the source snippet for each extracted value, flag uncertain fields, and require admin confirmation before saving. Never invent missing values. Keep the original uploaded file linked to the coach record.
+
+PROMPT 6 — EXPORT AND DOCUMENTS
+Allow admins to search and filter coaches, select records and export chosen fields to XLSX/CSV. Allow authorized sharing of individual coach documents and selected exports through secure, expiring links. Keep access logs and avoid public file URLs.
+
+PROMPT 7 — NOTIFICATIONS
+Create scheduled license notifications for the admin and the coach: 30 days before expiry and on the expiry date. Support SMS, email, and push notification channels where configured. Prevent duplicate sends, retry temporary failures, record delivery status, and provide a notification history. Coaches do not need application accounts in the initial release; push notifications go to authorized admin devices unless coach accounts are added later.
+
+PROMPT 8 — SECURITY AND ADMIN ACCESS
+Build an admin-only system for the initial release. Use role-based permissions, strong authentication, optional two-factor authentication, encrypted transport and storage, private document storage, audit logs, automatic backups, and tested restore procedures. Apply data minimization and retention rules for sensitive personal information.
+
+PROMPT 9 — RESPONSIVE APPLICATION
+Provide a responsive web application and companion iOS/Android apps backed by the same API and central database. The mobile app should prioritize quick coach lookup, profile review, camera/document upload, and admin notifications. Do not create separate data stores for web and mobile.
+
+PROMPT 10 — ACCEPTANCE TESTS
+Test coach creation, editing, search, duplicate detection, CSV/XLSX import, Google integration staging, OCR review, license expiry calculation, 30-day and expiry notifications, renewal history, category upgrades, soft deletion, restoration, exports, secure document access, backup restoration, and web/mobile data consistency.
+
+
+PROMPT 11 — CUSTOM FIELDS / SPREADSHEET-LIKE COACH DATA
+In the coach registry and coach profile, add a visible “+ Add field” control. Admins must be able to create custom fields at any time, such as Home Address, Emergency Contact, Previous Club, or other association-specific information. Treat these as configurable database fields, not hard-coded form inputs. Display custom fields as additional columns in a spreadsheet-like table, with inline cell editing, and also show them in each coach profile and data-entry form. Persist field definitions and each coach's values centrally. Include custom columns in filtered exports and imports. Support field rename and safe field removal with confirmation; never silently delete existing values. Keep the table horizontally scrollable and usable on mobile. Apply permissions and audit logging to changes.

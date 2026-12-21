@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFFA | Məşqçilər bazası</title>
+<style>
+:root{--navy:#102d5a;--blue:#1769aa;--bg:#f4f7fb;--line:#e2e8f0;--muted:#64748b;--green:#16834a;--red:#c43b3b;--amber:#a96808}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#18263b;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf1f8;color:#173b67}.danger{background:#fff0f0;color:#a52d2d}.ghost{background:transparent;color:#36516f;border:1px solid var(--line)}
+.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:var(--navy);color:white;padding:22px 15px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;border-bottom:1px solid #ffffff24}.crest{width:39px;height:39px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900}.brand b{font-size:17px;letter-spacing:1px}.brand small{display:block;color:#b9c9df;font-size:11px}
+.nav-label{font-size:10px;color:#a8bdd7;text-transform:uppercase;letter-spacing:1.2px;padding:0 10px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#d9e5f4;text-align:left;font-weight:550;padding:11px 12px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}.nav .ico{width:19px;text-align:center}.side-note{margin-top:auto;color:#b9c9df;font-size:11px;line-height:1.6;padding:10px}
+main{min-width:0}.top{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{color:var(--muted);font-size:12px}.admin{display:flex;align-items:center;gap:9px;font-weight:650}.avatar{width:31px;height:31px;border-radius:50%;background:#e6eff9;color:#164b82;display:grid;place-items:center}
+.content{padding:27px 30px;max-width:1450px;margin:auto}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.head h1{margin:0 0 4px;font-size:25px;color:#142d50}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}
+.toolbar{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.search{position:relative;flex:1;min-width:230px}.search input{width:100%;padding:11px 13px 11px 37px;border:1px solid var(--line);border-radius:9px;outline:none}.search span{position:absolute;left:13px;top:10px;color:#8493a7}.toolbar select{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:#31445e}
+.tabs{display:flex;gap:7px;margin:0 0 14px;flex-wrap:wrap}.tab{background:#eaf0f6;color:#4a607a;padding:8px 13px;border-radius:20px;font-size:12px}.tab.active{background:#dcecff;color:#145b9d}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head b{font-size:14px}.count{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;color:#64748b;font-size:11px;text-transform:uppercase;letter-spacing:.4px;background:#f9fbfd;padding:12px 15px;font-weight:700}td{padding:13px 15px;border-top:1px solid #edf1f5;font-size:13px}tr:hover td{background:#fbfdff}.name{font-weight:700;color:#18385e}.small{font-size:11px;color:var(--muted);margin-top:2px}.pill{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.ok{background:#e8f6ee;color:#187344}.warn{background:#fff4df;color:#98600a}.expired{background:#ffeded;color:#b12f2f}.neutral{background:#edf1f5;color:#596b80}.row-actions{display:flex;gap:6px}.row-actions button{padding:6px 9px;font-size:11px}
+.empty{padding:42px;text-align:center;color:var(--muted)}.empty b{display:block;color:#2d4058;margin-bottom:5px}
+.page{display:none}.page.active{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#4f627a;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4ed;border-radius:8px;padding:10px;background:white;outline:none}.field textarea{min-height:76px;resize:vertical}.hint{font-size:11px;color:var(--muted)}
+.modal-back{position:fixed;inset:0;background:#0b1d34a6;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-back.show{display:flex}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:white;border-radius:16px;box-shadow:0 20px 70px #0003}.modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font-size:18px}.modal-body{padding:20px 22px}.modal-foot{padding:15px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info{background:#f7f9fc;padding:12px;border-radius:9px}.info small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.info b{font-size:13px}.section-title{font-size:13px;font-weight:800;margin:20px 0 9px;color:#24466e}.doc-list{display:grid;gap:7px}.doc{padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.notice{padding:12px 14px;border-radius:9px;background:#eff6ff;color:#28527c;font-size:12px;margin-bottom:15px}.warning-box{padding:12px 14px;background:#fff8e9;color:#80550e;border:1px solid #f4e3bf;border-radius:9px;font-size:12px;margin-top:12px}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.source{border:1px solid var(--line);border-radius:11px;padding:16px}.source b{display:block;margin:7px 0 3px}.source p{font-size:12px;color:var(--muted);margin:0 0 12px}.source .symbol{font-size:22px}
+.custom-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 9px}
+.sheet-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.sheet{width:100%;border-collapse:collapse;min-width:500px}
+.sheet th{background:#f1f5f9;color:#52647a;font-size:11px;padding:9px 10px}
+.sheet td{padding:6px 8px;border-top:1px solid #e8edf3}
+.sheet input{width:100%;min-width:130px;border:1px solid transparent;border-radius:6px;padding:8px;background:transparent}
+.sheet input:focus{outline:2px solid #9cc8f1;background:white}
+.add-field{padding:7px 10px;font-size:12px}
+.custom-chip{display:inline-flex;align-items:center;gap:5px;background:#edf5ff;color:#1b5b94;padding:5px 8px;border-radius:7px;font-size:11px}
+.footer{padding:20px 30px;color:#8090a4;font-size:11px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{padding:12px;gap:10px}.brand{padding-bottom:10px}.nav{display:flex;overflow:auto}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;padding:9px}.top{padding:0 16px}.content{padding:20px 14px}.head{flex-direction:column}.form-grid,.profile-grid,.source-grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.toolbar select{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="crest">A</div><div><b>AFFA</b><small>Məşqçilərin vahid bazası</small></div></div>
+  <div class="nav-label">Əsas menyu</div>
+  <nav class="nav">
+    <button class="active" data-page="coaches"><span class="ico">▤</span>Məşqçilər bazası</button>
+    <button data-page="sources"><span class="ico">⇧</span>Məlumatların daxil edilməsi</button>
+    <button data-page="licenses"><span class="ico">▣</span>Lisenziyalar</button>
+    <button data-page="archive"><span class="ico">▱</span>Arxiv / bərpa</button>
+  </nav>
+  <div class="side-note">AFFA Məşqçi Məlumat Sistemi<br>İlkin interaktiv prototip</div>
+</aside>
+<main>
+<header class="top"><div><div class="crumb">AFFA / <span id="crumb">Məşqçilər bazası</span></div></div><div class="admin"><div class="avatar">A</div>Admin</div></header>
+<div class="content">
+<section class="page active" id="page-coaches">
+  <div class="head"><div><h1>Məşqçilər bazası</h1><div class="sub">Bütün məşqçilərin vahid elektron reyestri</div></div><div class="actions"><button class="secondary" onclick="exportCSV()">↓ Excel/CSV çıxar</button><button class="primary" onclick="openCoach()">＋ Yeni məşqçi</button></div></div>
+  <div class="toolbar">
+    <div class="search"><span>⌕</span><input id="search" placeholder="Ad, soyad, FIN, telefon və ya lisenziya nömrəsi..." oninput="render()"></div>
+    <select id="categoryFilter" onchange="render()"><option value="">Bütün kateqoriyalar</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+    <select id="statusFilter" onchange="render()"><option value="">Bütün statuslar</option><option value="Aktiv">Aktiv</option><option value="30 gün qalıb">30 gün qalıb</option><option value="Müddəti bitib">Müddəti bitib</option></select>
+  </div>
+  <div class="tabs"><button class="tab active" data-filter="all" onclick="setTab(this)">Bütün məşqçilər</button><button class="tab" data-filter="active" onclick="setTab(this)">Aktiv</button><button class="tab" data-filter="deleted" onclick="setTab(this)">Arxivdə olanlar</button></div>
+  <div class="panel"><div class="panel-head"><b>Məşqçi siyahısı</b><div class="actions"><span class="count" id="count"></span><button class="secondary add-field" onclick="addCustomField()">＋ Sahə əlavə et</button></div></div><div style="overflow:auto"><table><thead id="coachHead"></thead><tbody id="coachRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-sources">
+  <div class="head"><div><h1>Məlumatların daxil edilməsi</h1><div class="sub">Kağız sənədlər, Forms, Sheets və Excel məlumatlarını vahid bazaya toplamaq</div></div></div>
+  <div class="notice">Bütün yeni məlumatlar əvvəlcə yoxlama mərhələsinə daxil edilməlidir. Təsdiqdən sonra məşqçi bazasına əlavə olunur.</div>
+  <div class="source-grid">
+    <div class="source"><div class="symbol">📄</div><b>Kağız sənəd / foto / PDF</b><p>Sənəd faylını seç. Bu prototipdə fayl seçimi nümayiş olunur; OCR hələ qoşulmayıb.</p><input type="file" id="paperFile" accept="image/*,.pdf"><div class="hint" id="paperName"></div></div>
+    <div class="source"><div class="symbol">📊</div><b>Excel / CSV</b><p>CSV faylından məşqçi məlumatlarını nümunə sütunlarla idxal et.</p><input type="file" id="csvFile" accept=".csv,text/csv"><div class="hint" id="csvName"></div><button class="secondary" style="margin-top:10px" onclick="document.getElementById('csvFile').click()">Fayl seç</button></div>
+    <div class="source"><div class="symbol">🟩</div><b>Google Sheets</b><p>Gələcək inteqrasiya: Google hesabına qoşulma və cədvəllərin sinxronizasiyası.</p><button class="ghost" onclick="alert('Google Sheets inteqrasiyası real versiyada API və icazə bağlantısı ilə qurulacaq.')">İnteqrasiya barədə</button></div>
+    <div class="source"><div class="symbol">🟪</div><b>Google Forms</b><p>Forms cavablarının bağlı Sheets cədvəlindən qəbul edilməsi.</p><button class="ghost" onclick="alert('Google Forms inteqrasiyası real versiyada Google API və təsdiqləmə mərhələsi ilə qurulacaq.')">İnteqrasiya barədə</button></div>
+  </div>
+  <div class="warning-box">İdxal zamanı ad/soyad, FIN və telefon üzrə mümkün təkrarlar yoxlanmalıdır. Şübhəli uyğunluqlar admin tərəfindən təsdiqlənməlidir.</div>
+</section>
+<section class="page" id="page-licenses">
+  <div class="head"><div><h1>Lisenziyalar</h1><div class="sub">Məşqçi lisenziyalarının müddət və kateqoriya idarəetməsi</div></div></div>
+  <div class="notice">Lisenziyanın bitmə tarixi verilmə tarixinə 3 il əlavə edilməklə hesablanır. 30 gün qalmış və bitmə tarixində xəbərdarlıq nəzərdə tutulur.</div>
+  <div class="panel"><div class="panel-head"><b>Lisenziya reyestri</b><span class="count">Məşqçi profilləri ilə əlaqəlidir</span></div><div style="overflow:auto"><table><thead><tr><th>Məşqçi</th><th>Kateqoriya</th><th>Lisenziya №</th><th>Verilmə tarixi</th><th>Bitmə tarixi</th><th>Status</th><th></th></tr></thead><tbody id="licenseRows"></tbody></table></div></div>
+</section>
+<section class="page" id="page-archive">
+  <div class="head"><div><h1>Arxiv / bərpa</h1><div class="sub">Silinmiş məşqçi profillərini bərpa et</div></div></div>
+  <div class="panel"><div class="panel-head"><b>Arxivdə olan profillər</b><span class="count" id="archiveCount"></span></div><div style="overflow:auto"><table><thead><tr><th>Ad, soyad</th><th>FIN</th><th>Telefon</th><th>Silinmə tarixi</th><th>Əməliyyat</th></tr></thead><tbody id="archiveRows"></tbody></table></div></div>
+</section>
+</div>
+<div class="footer">AFFA Məşqçi Məlumat Sistemi · Demo məlumatları nümunə xarakterlidir.</div>
+</main>
+</div>
+
+<div class="modal-back" id="coachModal"><div class="modal"><div class="modal-head"><h2 id="coachModalTitle">Yeni məşqçi</h2><button class="ghost" onclick="closeModal('coachModal')">✕</button></div><form id="coachForm"><div class="modal-body"><div class="form-grid">
+<input type="hidden" id="coachId">
+<div class="field"><label>Ad *</label><input id="firstName" required></div><div class="field"><label>Soyad *</label><input id="lastName" required></div>
+<div class="field"><label>Ata adı</label><input id="fatherName"></div><div class="field"><label>Doğum tarixi</label><input id="birthDate" type="date"></div>
+<div class="field"><label>FIN</label><input id="fin" maxlength="20"></div><div class="field"><label>Telefon</label><input id="phone" placeholder="+994..."></div>
+<div class="field"><label>E-mail</label><input id="email" type="email"></div><div class="field"><label>Region</label><input id="region"></div>
+<div class="field"><label>Klub / təşkilat</label><input id="club"></div><div class="field"><label>Lisenziya kateqoriyası</label><select id="category"><option value="">Seç</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+<div class="field"><label>Lisenziya nömrəsi</label><input id="licenseNo"></div><div class="field"><label>Verilmə tarixi</label><input id="issueDate" type="date"></div>
+<div class="field full"><label>Qeyd</label><textarea id="notes"></textarea></div>
+<div class="field full">
+  <div class="custom-toolbar"><div><b>Əlavə məlumat sahələri</b><div class="hint">Excel cədvəli kimi yeni sütunlar əlavə edə və dəyərləri daxil edə bilərsən.</div></div><button type="button" class="secondary add-field" onclick="addCustomField()">＋ Sahə əlavə et</button></div>
+  <div class="sheet-wrap"><table class="sheet"><thead id="customFormHead"></thead><tbody id="customFormBody"></tbody></table></div>
+</div>
+<div class="field full"><label>Sənəd əlavə et</label><input id="documents" type="file" multiple accept="image/*,.pdf,.doc,.docx"><div class="hint">Demo versiyada fayl adları profilə qeyd olunur. Real fayl yaddaşı serverdə qurulmalıdır.</div></div>
+</div></div><div class="modal-foot"><button type="button" class="ghost" onclick="closeModal('coachModal')">Ləğv et</button><button class="primary" type="submit">Yadda saxla</button></div></form></div></div>
+
+<div class="modal-back" id="profileModal"><div class="modal"><div class="modal-head"><h2>Məşqçi profili</h2><button class="ghost" onclick="closeModal('profileModal')">✕</button></div><div class="modal-body" id="profileBody"></div><div class="modal-foot"><button class="ghost" onclick="closeModal('profileModal')">Bağla</button></div></div></div>
+<div class="modal-back" id="licenseModal"><div class="modal"><div class="modal-head"><h2>Lisenziyanı yenilə / yüksəlt</h2><button class="ghost" onclick="closeModal('licenseModal')">✕</button></div><form id="licenseForm"><div class="modal-body"><input type="hidden" id="licenseCoachId"><div class="form-grid"><div class="field"><label>Yeni kateqoriya</label><select id="newCategory"><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="field"><label>Yeni lisenziya nömrəsi</label><input id="newLicenseNo"></div><div class="field"><label>Yeni verilmə tarixi *</label><input id="newIssueDate" type="date" required></div></div><div class="warning-box">Təsdiq etdikdə əvvəlki lisenziya tarixçədə saxlanılır və yeni bitmə tarixi verilmə tarixindən 3 il hesablanır.</div></div><div class="modal-foot"><button type="button" class="ghost" onclick="closeModal('licenseModal')">Ləğv et</button><button class="primary">Təsdiqlə</button></div></form></div></div>
+
+<script>
+const KEY='affa_coach_demo_v1';
+const seed=[
+{id:'AFFA-000125',first:'Elvin',last:'Məmmədov',father:'Rəşad',birth:'1990-05-15',fin:'1AB2C3D',phone:'+994501112233',email:'',region:'Bakı',club:'Nümunə klub',category:'B',licenseNo:'B-2026-0123',issue:'2026-12-21',notes:'',docs:[],deleted:false},
+{id:'AFFA-000126',first:'Rəşad',last:'Əliyev',father:'Vaqif',birth:'1987-02-11',fin:'2CD3E4F',phone:'+994552223344',email:'',region:'Gəncə',club:'',category:'C',licenseNo:'C-2026-0456',issue:'2026-12-15',notes:'',docs:[],deleted:false},
+{id:'AFFA-000127',first:'Tural',last:'Həsənov',father:'Elşən',birth:'1984-08-03',fin:'3EF4G5H',phone:'+994703334455',email:'',region:'Sumqayıt',club:'',category:'A',licenseNo:'A-2022-0007',issue:'2022-10-12',notes:'',docs:[],deleted:false},
+{id:'AFFA-000128',first:'Namiq',last:'Quliyev',father:'Əli',birth:'1992-11-20',fin:'4GH5J6K',phone:'+994504445566',email:'',region:'Şəki',club:'',category:'B',licenseNo:'B-2025-0899',issue:'2025-11-05',notes:'',docs:[],deleted:false}
+];
+let coaches=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
+let currentTab='all';
+let customFields=JSON.parse(localStorage.getItem(KEY+'_fields')||'[]');
+function saveFields(){localStorage.setItem(KEY+'_fields',JSON.stringify(customFields))}
+function addCustomField(){
+ let label=prompt('Yeni sahənin adı (məsələn: Ev ünvanı, İş yeri, Qeyd):');
+ if(!label||!label.trim())return;
+ label=label.trim();
+ if(customFields.some(x=>x.toLowerCase()===label.toLowerCase())){alert('Bu sahə artıq mövcuddur.');return}
+ customFields.push(label);saveFields();render();
+ let form=document.getElementById('coachModal');
+ if(form.classList.contains('show'))renderCustomFormFields();
+}
+function renderCustomFormFields(c){
+ const head=document.getElementById('customFormHead'),body=document.getElementById('customFormBody');
+ if(!head||!body)return;
+ if(!customFields.length){head.innerHTML='<tr><th>Əlavə sahə yoxdur</th></tr>';body.innerHTML='<tr><td class="hint">＋ Sahə əlavə et düyməsi ilə, məsələn, “Ev ünvanı” sütunu yarada bilərsən.</td></tr>';return}
+ head.innerHTML='<tr>'+customFields.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>';
+ body.innerHTML='<tr>'+customFields.map((x,i)=>'<td><input data-custom-index="'+i+'" placeholder="'+esc(x)+'" value="'+esc(c?.custom?.[x]||'')+'"></td>').join('')+'</tr>';
+}
+function readCustomFormFields(){
+ let result={};document.querySelectorAll('#customFormBody input[data-custom-index]').forEach((el,i)=>{result[customFields[i]]=el.value.trim()});return result;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(coaches))}
+function dateAddYears(s,y){if(!s)return '';let d=new Date(s+'T12:00:00');d.setFullYear(d.getFullYear()+y);return d.toISOString().slice(0,10)}
+function fmt(s){if(!s)return '—';let [y,m,d]=s.split('-');return `${d}.${m}.${y}`}
+function status(c){let end=dateAddYears(c.issue,3);let diff=Math.ceil((new Date(end+'T23:59:59')-new Date())/86400000);if(diff<0)return 'Müddəti bitib';if(diff<=30)return '30 gün qalıb';return 'Aktiv'}
+function badge(s){return `<span class="pill ${s==='Aktiv'?'ok':s==='30 gün qalıb'?'warn':s==='Müddəti bitib'?'expired':'neutral'}">${s}</span>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ let q=(document.getElementById('search')?.value||'').toLowerCase(),cat=document.getElementById('categoryFilter')?.value||'',st=document.getElementById('statusFilter')?.value||'';
+ let list=coaches.filter(c=>currentTab==='deleted'?c.deleted:!c.deleted&&(currentTab!=='active'||status(c)==='Aktiv'));
+ list=list.filter(c=>[c.first,c.last,c.fin,c.phone,c.licenseNo,c.id].join(' ').toLowerCase().includes(q)&&(!cat||c.category===cat)&&(!st||status(c)===st));
+ document.getElementById('count').textContent=`${list.length} qeyd`;
+ document.getElementById('coachHead').innerHTML='<tr><th>Ad, soyad</th><th>FIN</th><th>Telefon</th><th>Kateqoriya</th>'+customFields.map(x=>'<th>'+esc(x)+'</th>').join('')+'<th>Lisenziya bitmə tarixi</th><th>Status</th><th>Əməliyyat</th></tr>';
+ document.getElementById('coachRows').innerHTML=list.length?list.map(c=>`<tr><td><div class="name">${esc(c.first)} ${esc(c.last)}</div><div class="small">${esc(c.id)}</div></td><td>${esc(c.fin)||'—'}</td><td>${esc(c.phone)||'—'}</td><td>${esc(c.category)||'—'}</td>${customFields.map((x,i)=>`<td><input aria-label="${esc(x)}" style="width:145px;border:1px solid #e5ebf2;border-radius:6px;padding:6px" value="${esc(c.custom?.[x]||'')}" onchange="updateCustomValue('${c.id}',${i},this.value)" placeholder="—"></td>`).join('')}<td>${fmt(dateAddYears(c.issue,3))}</td><td>${badge(status(c))}</td><td><div class="row-actions"><button class="secondary" onclick="profile('${c.id}')">Aç</button><button class="ghost" onclick="editCoach('${c.id}')">Dəyiş</button>${!c.deleted?`<button class="danger" onclick="removeCoach('${c.id}')">Sil</button>`:''}</div></td></tr>`).join(''):`<tr><td colspan="${8+customFields.length}"><div class="empty"><b>Məlumat tapılmadı</b>Axtarış şərtlərini dəyiş və ya yeni məşqçi əlavə et.</div></td></tr>`;
+ renderLicenses();renderArchive();
+}
+function updateCustomValue(id,index,value){let c=coaches.find(x=>x.id===id);if(!c)return;c.custom=c.custom||{};c.custom[customFields[index]]=value;save()}
+function renderLicenses(){let a=coaches.filter(c=>!c.deleted);document.getElementById('licenseRows').innerHTML=a.map(c=>`<tr><td class="name">${esc(c.first)} ${esc(c.last)}</td><td>${esc(c.category)||'—'}</td><td>${esc(c.licenseNo)||'—'}</td><td>${fmt(c.issue)}</td><td>${fmt(dateAddYears(c.issue,3))}</td><td>${badge(status(c))}</td><td><button class="secondary" onclick="openLicense('${c.id}')">Yenilə</button></td></tr>`).join('')}
+function renderArchive(){let a=coaches.filter(c=>c.deleted);document.getElementById('archiveCount').textContent=`${a.length} qeyd`;document.getElementById('archiveRows').innerHTML=a.length?a.map(c=>`<tr><td class="name">${esc(c.first)} ${esc(c.last)}</td><td>${esc(c.fin)||'—'}</td><td>${esc(c.phone)||'—'}</td><td>${fmt(c.deletedAt)}</td><td><button class="primary" onclick="restoreCoach('${c.id}')">Bərpa et</button></td></tr>`).join(''):`<tr><td colspan="5"><div class="empty"><b>Arxiv boşdur</b>Silinmiş profillər burada görünəcək.</div></td></tr>`}
+function setTab(el){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');currentTab=el.dataset.filter;render()}
+function openPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('crumb').textContent=({coaches:'Məşqçilər bazası',sources:'Məlumatların daxil edilməsi',licenses:'Lisenziyalar',archive:'Arxiv / bərpa'})[p]}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
+function openModal(id){document.getElementById(id).classList.add('show')}function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openCoach(c=null){document.getElementById('coachForm').reset();document.getElementById('coachId').value=c?.id||'';document.getElementById('coachModalTitle').textContent=c?'Məşqçi məlumatını dəyiş':'Yeni məşqçi';let map={firstName:'first',lastName:'last',fatherName:'father',birthDate:'birth',fin:'fin',phone:'phone',email:'email',region:'region',club:'club',category:'category',licenseNo:'licenseNo',issueDate:'issue',notes:'notes'};Object.entries(map).forEach(([el,k])=>document.getElementById(el).value=c?.[k]||'');renderCustomFormFields(c);openModal('coachModal')}
+function editCoach(id){let c=coaches.find(x=>x.id===id);if(c)openCoach(c)}
+document.getElementById('coachForm').onsubmit=e=>{e.preventDefault();let id=document.getElementById('coachId').value;let old=coaches.find(c=>c.id===id);let obj={id:id||'AFFA-'+String(Math.max(124,...coaches.map(c=>Number((c.id.match(/\d+$/)||[0])[0])))+1).padStart(6,'0'),first:firstName.value.trim(),last:lastName.value.trim(),father:fatherName.value,birth:birthDate.value,fin:fin.value.trim(),phone:phone.value.trim(),email:email.value.trim(),region:region.value.trim(),club:club.value.trim(),category:category.value,licenseNo:licenseNo.value.trim(),issue:issueDate.value,notes:notes.value,docs:old?.docs||[],custom:readCustomFormFields(),deleted:false};let files=[...documents.files].map(f=>f.name);obj.docs=[...obj.docs,...files];if(old)Object.assign(old,obj);else coaches.unshift(obj);save();closeModal('coachModal');render();alert('Məlumat prototipdə yadda saxlanıldı.')};
+function profile(id){let c=coaches.find(x=>x.id===id);if(!c)return;document.getElementById('profileBody').innerHTML=`<div class="profile-grid">${[['AFFA ID',c.id],['Ad, soyad',c.first+' '+c.last],['Ata adı',c.father],['Doğum tarixi',fmt(c.birth)],['FIN',c.fin],['Telefon',c.phone],['E-mail',c.email],['Region',c.region],['Klub',c.club],['Kateqoriya',c.category],['Lisenziya №',c.licenseNo],['Verilmə tarixi',fmt(c.issue)],['Bitmə tarixi',fmt(dateAddYears(c.issue,3))],['Status',status(c)],...customFields.map(f=>[f,c.custom?.[f]||''])].map(([a,b])=>`<div class="info"><small>${a}</small><b>${esc(b)||'—'}</b></div>`).join('')}</div><div class="section-title">Sənədlər</div><div class="doc-list">${(c.docs||[]).length?c.docs.map(d=>`<div class="doc">📎 ${esc(d)} <span class="hint">Əlavə edilib</span></div>`).join(''):'<div class="hint">Hələ sənəd əlavə edilməyib.</div>'}</div><div class="section-title">Əməliyyatlar</div><div class="actions"><button class="secondary" onclick="closeModal('profileModal');editCoach('${c.id}')">Məlumatı dəyiş</button><button class="primary" onclick="closeModal('profileModal');openLicense('${c.id}')">Lisenziyanı yenilə</button></div>`;openModal('profileModal')}
+function removeCoach(id){let c=coaches.find(x=>x.id===id);if(c&&confirm(c.first+' '+c.last+' arxivə köçürülsün?')){c.deleted=true;c.deletedAt=new Date().toISOString().slice(0,10);save();render()}}
+function restoreCoach(id){let c=coaches.find(x=>x.id===id);if(c){c.deleted=false;delete c.deletedAt;save();render()}}
+function openLicense(id){let c=coaches.find(x=>x.id===id);if(!c)return;licenseCoachId.value=id;newCategory.value=c.category||'C';newLicenseNo.value='';newIssueDate.value=new Date().toISOString().slice(0,10);openModal('licenseModal')}
+document.getElementById('licenseForm').onsubmit=e=>{e.preventDefault();let c=coaches.find(x=>x.id===licenseCoachId.value);if(!c)return;c.category=newCategory.value;c.licenseNo=newLicenseNo.value.trim()||c.licenseNo;c.issue=newIssueDate.value;save();closeModal('licenseModal');render();alert('Lisenziya məlumatı yeniləndi. Əvvəlki lisenziya tarixçəsi real sistemdə ayrıca saxlanmalıdır.')};
+function exportCSV(){let rows=[['AFFA ID','Ad','Soyad','Ata adı','FIN','Telefon','E-mail','Region','Klub','Kateqoriya','Lisenziya №','Verilmə tarixi','Bitmə tarixi','Status'],...coaches.filter(c=>!c.deleted).map(c=>[c.id,c.first,c.last,c.father,c.fin,c.phone,c.email,c.region,c.club,c.category,c.licenseNo,c.issue,dateAddYears(c.issue,3),status(c)])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='AFFA_mesqciler_bazasi.csv';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('paperFile').onchange=e=>document.getElementById('paperName').textContent=e.target.files[0]?.name||'';
+document.getElementById('csvFile').onchange=e=>{let f=e.target.files[0];document.getElementById('csvName').textContent=f?.name||'';if(!f)return;let r=new FileReader();r.onload=()=>{let lines=String(r.result).split(/\r?\n/).filter(Boolean);if(lines.length<2){alert('CSV faylında məlumat tapılmadı.');return}let head=lines[0].split(/[;,]/).map(x=>x.replace(/^"|"$/g,'').trim().toLowerCase());let idx=(...names)=>head.findIndex(h=>names.includes(h));let added=0;for(let line of lines.slice(1)){let v=line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)|;(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.replace(/^"|"$/g,'').replace(/""/g,'"').trim());let first=v[idx('ad','first_name','first')],last=v[idx('soyad','last_name','last')];if(!first||!last)continue;let finv=v[idx('fin','fin kodu')]||'';if(coaches.some(c=>!c.deleted&&finv&&c.fin===finv))continue;coaches.push({id:'AFFA-'+String(Date.now()).slice(-6)+added,first,last,father:'',birth:'',fin:finv,phone:v[idx('telefon','phone')]||'',email:'',region:'',club:'',category:v[idx('kateqoriya','category')]||'',licenseNo:v[idx('lisenziya nömrəsi','license_no')]||'',issue:v[idx('verilmə tarixi','issue_date')]||'',notes:'CSV import',docs:[],deleted:false});added++}save();render();alert(added+' məşqçi CSV-dən əlavə edildi. İdxal nümunə sütun başlıqları ilə işləyir.')};r.readAsText(f,'utf-8')};
+render();
+</script>
+</body></html>
